@@ -1,8 +1,17 @@
 {
   "compilerOptions": {
     "baseUrl": ".",
+    "jsx": "react-jsx",
     "paths": {
       "@/*": ["./frontend/src/*"]
     }
-  }
+  },
+  "include": ["frontend/src/**/*"],
+  "exclude": [
+    "node_modules",
+    "**/node_modules",
+    "frontend/.next",
+    "frontend/out",
+    "frontend/build"
+  ]
 }
