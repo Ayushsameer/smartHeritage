@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <!-- Outer Decorative Corner Marks -->
+  <path d="M 24 40 L 24 24 L 40 24" stroke="#C69A45" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 216 40 L 216 24 L 200 24" stroke="#C69A45" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Flight / Discovery Path Dots -->
+  <path d="M 140 46 Q 165 42 190 52" stroke="#C69A45" stroke-width="2" stroke-dasharray="3 4" fill="none" opacity="0.8"/>
+  <polygon points="190,52 184,49 187,55" fill="#C69A45" />
+
+  <!-- Cusped Mughal Jharokha Arch -->
+  <path d="M 30 180 C 30 140 50 120 70 100 C 65 75 90 55 120 28 C 150 55 175 75 170 100 C 190 120 210 140 210 180 Z" 
+        fill="url(#goldGradient)" 
+        opacity="0.15"/>
+  <path d="M 30 180 C 30 135 50 115 70 95 C 65 70 90 50 120 25 C 150 50 175 70 170 95 C 190 115 210 135 210 180" 
+        stroke="url(#goldStroke)" 
+        stroke-width="5" 
+        stroke-linecap="round" 
+        fill="none"/>
+
+  <!-- Left Rampart / Fort Silhouette -->
+  <path d="M 44 175 L 44 140 L 48 140 L 48 145 L 54 145 L 54 140 L 60 140 L 60 145 L 66 145 L 66 140 L 72 140 L 72 175 Z" 
+        fill="#C69A45" opacity="0.85"/>
+
+  <!-- Left Minaret -->
+  <path d="M 80 175 L 80 92 L 86 92 L 86 175 Z" fill="#E8DFD0"/>
+  <path d="M 78 92 L 88 92 L 83 80 Z" fill="#C69A45"/>
+
+  <!-- Center Taj Mahal Dome & Minars -->
+  <!-- Base structure -->
+  <rect x="96" y="115" width="48" height="60" rx="3" fill="#E8DFD0"/>
+  <!-- Central Archway portal -->
+  <path d="M 108 175 L 108 135 C 108 126 132 126 132 135 L 132 175 Z" fill="#171411"/>
+  <!-- Central Onion Dome -->
+  <path d="M 104 115 C 104 88 120 72 120 72 C 120 72 136 88 136 115 Z" fill="#E8DFD0"/>
+  <!-- Dome Finial -->
+  <line x1="120" y1="72" x2="120" y2="60" stroke="#C69A45" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Flanking Chhatris / Small Domes -->
+  <path d="M 98 115 C 98 105 104 100 104 100 C 104 100 110 105 110 115 Z" fill="#C69A45"/>
+  <path d="M 130 115 C 130 105 136 100 136 100 C 136 100 142 105 142 115 Z" fill="#C69A45"/>
+
+  <!-- Right Minaret -->
+  <path d="M 154 175 L 154 92 L 160 92 L 160 175 Z" fill="#E8DFD0"/>
+  <path d="M 152 92 L 162 92 L 157 80 Z" fill="#C69A45"/>
+
+  <!-- Right Temple / Shikhara Silhouette -->
+  <path d="M 168 175 L 168 145 L 174 135 L 174 125 L 180 115 L 186 125 L 186 135 L 192 145 L 192 175 Z" 
+        fill="#C69A45" opacity="0.85"/>
+
+  <!-- Open Book of Heritage Pages -->
+  <path d="M 36 182 Q 78 172 116 186 Q 78 194 36 188 Z" fill="url(#goldStroke)"/>
+  <path d="M 204 182 Q 162 172 124 186 Q 162 194 204 188 Z" fill="url(#goldStroke)"/>
+  <path d="M 38 188 Q 78 180 116 192 Q 78 198 38 193 Z" fill="#E8DFD0" opacity="0.7"/>
+  <path d="M 202 188 Q 162 180 124 192 Q 162 198 202 193 Z" fill="#E8DFD0" opacity="0.7"/>
+
+  <!-- Heritage Orange Central Map Pin (Location Marker) -->
+  <g transform="translate(104, 150)">
+    <!-- Pin Drop Shadow -->
+    <ellipse cx="16" cy="36" rx="6" ry="2.5" fill="#000000" opacity="0.4"/>
+    <!-- Pin Body -->
+    <path d="M 16 35 C 16 35 28 20 28 13 C 28 5.8 22.6 0 16 0 C 9.4 0 4 5.8 4 13 C 4 20 16 35 16 35 Z" 
+          fill="#D85A25" 
+          stroke="#FFFFFF" 
+          stroke-width="1.5"/>
+    <!-- Pin Inner Dot -->
+    <circle cx="16" cy="13" r="4.5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Gradients -->
+  <defs>
+    <linearGradient id="goldGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C69A45" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#D85A25" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8DFD0"/>
+      <stop offset="30%" stop-color="#C69A45"/>
+      <stop offset="70%" stop-color="#D85A25"/>
+      <stop offset="100%" stop-color="#C69A45"/>
+    </linearGradient>
+  </defs>
+</svg>

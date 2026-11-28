@@ -1,0 +1,16 @@
+{
+  "name": "heritagesmart-backend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/test_flows.js",
+    "test:scan": "node tests/test_scan_system.js",
+    "test:storyteller": "node tests/test_storyteller.js",
+    "test:alternatives": "node tests/test_alternatives.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.10.0"
+  }
+}

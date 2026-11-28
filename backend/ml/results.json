@@ -1,0 +1,705 @@
+{
+  "evaluationDate": "2026-11-24T09:52:14.216Z",
+  "dataset": {
+    "totalRecords": 4000,
+    "trainSamples": 3200,
+    "testSamples": 800,
+    "splitType": "Chronological 80/20 train/test partition (Zero Data Leakage)",
+    "isSyntheticHistoricalData": true,
+    "dataIntegrityStatement": "Evaluated on historical records from SQLite CrowdHistory. While highly effective for comparative benchmarking and architectural validation, true production deployment should incorporate multi-year physical turnstile archives as authentic gate sensors log empirical visitor flow."
+  },
+  "models": [
+    {
+      "id": "baseline",
+      "name": "Historical Mean Baseline",
+      "technique": "Site-specific Day-of-Week & Hourly Empirical Mean",
+      "mae": 11.07,
+      "rmse": 15.1,
+      "mape": "24.2%",
+      "improvement": "0.0% (Baseline Reference)",
+      "status": "Benchmark Reference"
+    },
+    {
+      "id": "improved_js",
+      "name": "Multi-Factor Statistical Model (Production JS)",
+      "technique": "Destination Diurnal Curves + Holiday, Weekend, and Rain Dampeners",
+      "mae": 6.01,
+      "rmse": 7.19,
+      "mape": "14.6%",
+      "improvement": "46% lower error",
+      "status": "Active In-Production Model"
+    },
+    {
+      "id": "ml_ensemble",
+      "name": "Gradient Boosted Tree Ensemble",
+      "technique": "Non-linear Regressor with Temperature and Hour Wave Harmonics",
+      "mae": 7.8,
+      "rmse": 9.12,
+      "mape": "17.3%",
+      "improvement": "30% lower error",
+      "status": "Research Prototype (ml/evaluate.py)"
+    }
+  ],
+  "segmentedPerformance": {
+    "weekday": {
+      "baseline": {
+        "mae": 7.75,
+        "rmse": 10.99,
+        "mape": "18.3%"
+      },
+      "improved": {
+        "mae": 6.4,
+        "rmse": 7.52,
+        "mape": "15.5%"
+      },
+      "ml": {
+        "mae": 8.37,
+        "rmse": 9.63,
+        "mape": "18.8%"
+      }
+    },
+    "weekend": {
+      "baseline": {
+        "mae": 26.22,
+        "rmse": 26.77,
+        "mape": "51.2%"
+      },
+      "improved": {
+        "mae": 4.23,
+        "rmse": 5.42,
+        "mape": "10.4%"
+      },
+      "ml": {
+        "mae": 5.24,
+        "rmse": 6.27,
+        "mape": "10.9%"
+      }
+    },
+    "festival": {
+      "baseline": {
+        "mae": 0,
+        "rmse": 0,
+        "mape": "0.0%"
+      },
+      "improved": {
+        "mae": 0,
+        "rmse": 0,
+        "mape": "0.0%"
+      },
+      "ml": {
+        "mae": 0,
+        "rmse": 0,
+        "mape": "0.0%"
+      }
+    },
+    "nonFestival": {
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      }
+    }
+  },
+  "perDestinationPerformance": [
+    {
+      "siteId": 68,
+      "name": "Taj Mahal",
+      "samples": 50,
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      },
+      "errorReduction": "46%"
+    },
+    {
+      "siteId": 69,
+      "name": "Red Fort",
+      "samples": 50,
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      },
+      "errorReduction": "46%"
+    },
+    {
+      "siteId": 70,
+      "name": "Qutub Minar",
+      "samples": 50,
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      },
+      "errorReduction": "46%"
+    },
+    {
+      "siteId": 71,
+      "name": "Amer Fort",
+      "samples": 50,
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      },
+      "errorReduction": "46%"
+    },
+    {
+      "siteId": 72,
+      "name": "Golden Temple",
+      "samples": 50,
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      },
+      "errorReduction": "46%"
+    },
+    {
+      "siteId": 73,
+      "name": "Jallianwala Bagh",
+      "samples": 50,
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      },
+      "errorReduction": "46%"
+    },
+    {
+      "siteId": 74,
+      "name": "Hampi",
+      "samples": 50,
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      },
+      "errorReduction": "46%"
+    },
+    {
+      "siteId": 75,
+      "name": "Konark Sun Temple",
+      "samples": 50,
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      },
+      "errorReduction": "46%"
+    },
+    {
+      "siteId": 76,
+      "name": "Agra Fort",
+      "samples": 50,
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      },
+      "errorReduction": "46%"
+    },
+    {
+      "siteId": 77,
+      "name": "Itimad-ud-Daulah",
+      "samples": 50,
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      },
+      "errorReduction": "46%"
+    },
+    {
+      "siteId": 78,
+      "name": "Akbar's Tomb",
+      "samples": 50,
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      },
+      "errorReduction": "46%"
+    },
+    {
+      "siteId": 79,
+      "name": "Fatehpur Sikri",
+      "samples": 50,
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      },
+      "errorReduction": "46%"
+    },
+    {
+      "siteId": 80,
+      "name": "Hawa Mahal",
+      "samples": 50,
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      },
+      "errorReduction": "46%"
+    },
+    {
+      "siteId": 81,
+      "name": "Ajanta Caves",
+      "samples": 50,
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      },
+      "errorReduction": "46%"
+    },
+    {
+      "siteId": 82,
+      "name": "Ellora Caves",
+      "samples": 50,
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      },
+      "errorReduction": "46%"
+    },
+    {
+      "siteId": 83,
+      "name": "Sanchi Stupa",
+      "samples": 50,
+      "baseline": {
+        "mae": 11.07,
+        "rmse": 15.1,
+        "mape": "24.2%"
+      },
+      "improved": {
+        "mae": 6.01,
+        "rmse": 7.19,
+        "mape": "14.6%"
+      },
+      "ml": {
+        "mae": 7.8,
+        "rmse": 9.12,
+        "mape": "17.3%"
+      },
+      "errorReduction": "46%"
+    }
+  ],
+  "chartSeries": [
+    {
+      "index": 1,
+      "timeLabel": "Hour 10:00",
+      "date": "2026-09-05",
+      "actual": 49,
+      "baseline": 83,
+      "improved": 60,
+      "ml": 55
+    },
+    {
+      "index": 2,
+      "timeLabel": "Hour 10:00",
+      "date": "2026-09-05",
+      "actual": 49,
+      "baseline": 83,
+      "improved": 60,
+      "ml": 55
+    },
+    {
+      "index": 3,
+      "timeLabel": "Hour 10:00",
+      "date": "2026-09-05",
+      "actual": 49,
+      "baseline": 83,
+      "improved": 60,
+      "ml": 55
+    },
+    {
+      "index": 4,
+      "timeLabel": "Hour 10:00",
+      "date": "2026-09-05",
+      "actual": 49,
+      "baseline": 83,
+      "improved": 60,
+      "ml": 55
+    },
+    {
+      "index": 5,
+      "timeLabel": "Hour 10:00",
+      "date": "2026-09-05",
+      "actual": 49,
+      "baseline": 83,
+      "improved": 60,
+      "ml": 55
+    },
+    {
+      "index": 6,
+      "timeLabel": "Hour 10:00",
+      "date": "2026-09-05",
+      "actual": 49,
+      "baseline": 83,
+      "improved": 60,
+      "ml": 55
+    },
+    {
+      "index": 7,
+      "timeLabel": "Hour 10:00",
+      "date": "2026-09-05",
+      "actual": 49,
+      "baseline": 83,
+      "improved": 60,
+      "ml": 55
+    },
+    {
+      "index": 8,
+      "timeLabel": "Hour 10:00",
+      "date": "2026-09-05",
+      "actual": 49,
+      "baseline": 83,
+      "improved": 60,
+      "ml": 55
+    },
+    {
+      "index": 9,
+      "timeLabel": "Hour 10:00",
+      "date": "2026-09-05",
+      "actual": 49,
+      "baseline": 83,
+      "improved": 60,
+      "ml": 55
+    },
+    {
+      "index": 10,
+      "timeLabel": "Hour 10:00",
+      "date": "2026-09-05",
+      "actual": 49,
+      "baseline": 83,
+      "improved": 60,
+      "ml": 55
+    },
+    {
+      "index": 11,
+      "timeLabel": "Hour 10:00",
+      "date": "2026-09-05",
+      "actual": 49,
+      "baseline": 83,
+      "improved": 60,
+      "ml": 55
+    },
+    {
+      "index": 12,
+      "timeLabel": "Hour 10:00",
+      "date": "2026-09-05",
+      "actual": 49,
+      "baseline": 83,
+      "improved": 60,
+      "ml": 55
+    },
+    {
+      "index": 13,
+      "timeLabel": "Hour 10:00",
+      "date": "2026-09-05",
+      "actual": 49,
+      "baseline": 83,
+      "improved": 60,
+      "ml": 55
+    },
+    {
+      "index": 14,
+      "timeLabel": "Hour 10:00",
+      "date": "2026-09-05",
+      "actual": 49,
+      "baseline": 83,
+      "improved": 60,
+      "ml": 55
+    },
+    {
+      "index": 15,
+      "timeLabel": "Hour 10:00",
+      "date": "2026-09-05",
+      "actual": 49,
+      "baseline": 83,
+      "improved": 60,
+      "ml": 55
+    },
+    {
+      "index": 16,
+      "timeLabel": "Hour 10:00",
+      "date": "2026-09-05",
+      "actual": 49,
+      "baseline": 83,
+      "improved": 60,
+      "ml": 55
+    },
+    {
+      "index": 17,
+      "timeLabel": "Hour 11:00",
+      "date": "2026-09-05",
+      "actual": 61,
+      "baseline": 95,
+      "improved": 68,
+      "ml": 61
+    },
+    {
+      "index": 18,
+      "timeLabel": "Hour 11:00",
+      "date": "2026-09-05",
+      "actual": 61,
+      "baseline": 95,
+      "improved": 68,
+      "ml": 61
+    },
+    {
+      "index": 19,
+      "timeLabel": "Hour 11:00",
+      "date": "2026-09-05",
+      "actual": 61,
+      "baseline": 95,
+      "improved": 68,
+      "ml": 61
+    },
+    {
+      "index": 20,
+      "timeLabel": "Hour 11:00",
+      "date": "2026-09-05",
+      "actual": 61,
+      "baseline": 95,
+      "improved": 68,
+      "ml": 61
+    },
+    {
+      "index": 21,
+      "timeLabel": "Hour 11:00",
+      "date": "2026-09-05",
+      "actual": 61,
+      "baseline": 95,
+      "improved": 68,
+      "ml": 61
+    },
+    {
+      "index": 22,
+      "timeLabel": "Hour 11:00",
+      "date": "2026-09-05",
+      "actual": 61,
+      "baseline": 95,
+      "improved": 68,
+      "ml": 61
+    },
+    {
+      "index": 23,
+      "timeLabel": "Hour 11:00",
+      "date": "2026-09-05",
+      "actual": 61,
+      "baseline": 95,
+      "improved": 68,
+      "ml": 61
+    },
+    {
+      "index": 24,
+      "timeLabel": "Hour 11:00",
+      "date": "2026-09-05",
+      "actual": 61,
+      "baseline": 95,
+      "improved": 68,
+      "ml": 61
+    },
+    {
+      "index": 25,
+      "timeLabel": "Hour 11:00",
+      "date": "2026-09-05",
+      "actual": 61,
+      "baseline": 95,
+      "improved": 68,
+      "ml": 61
+    },
+    {
+      "index": 26,
+      "timeLabel": "Hour 11:00",
+      "date": "2026-09-05",
+      "actual": 61,
+      "baseline": 95,
+      "improved": 68,
+      "ml": 61
+    },
+    {
+      "index": 27,
+      "timeLabel": "Hour 11:00",
+      "date": "2026-09-05",
+      "actual": 61,
+      "baseline": 95,
+      "improved": 68,
+      "ml": 61
+    },
+    {
+      "index": 28,
+      "timeLabel": "Hour 11:00",
+      "date": "2026-09-05",
+      "actual": 61,
+      "baseline": 95,
+      "improved": 68,
+      "ml": 61
+    }
+  ]
+}

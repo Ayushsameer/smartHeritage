@@ -1,0 +1,39 @@
+{
+  "name": "heritagesmart-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix frontend run start",
+    "lint": "npm --prefix frontend run lint",
+    "test": "node backend/tests/test_flows.js",
+    "test:scan": "node backend/tests/test_scan_system.js",
+    "test:storyteller": "node backend/tests/test_storyteller.js",
+    "test:alternatives": "node backend/tests/test_alternatives.js",
+    "test:crowd": "node backend/tests/test_smart_date_crowd.js",
+    "test:16": "node backend/tests/test_16_destinations.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "html5-qrcode": "^2.3.8",
+    "jsonwebtoken": "^9.0.2",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.453.0",
+    "next": "^14.2.15",
+    "qrcode.react": "^4.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-leaflet": "^4.2.1",
+    "recharts": "^2.13.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14"
+  }
+}

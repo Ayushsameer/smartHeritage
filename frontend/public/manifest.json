@@ -1,0 +1,53 @@
+{
+  "name": "HeritageSmart – National Heritage Tourism & Telemetry Portal",
+  "short_name": "HeritageSmart",
+  "description": "Smart tourism platform for Indian heritage destinations featuring real-time crowd forecasting, time-slot ticketing, and zero-network turnstile gate telemetry.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#171411",
+  "theme_color": "#D85A25",
+  "lang": "en-IN",
+  "categories": ["travel", "utilities", "government"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "My E-Passes (Offline)",
+      "short_name": "E-Passes",
+      "description": "View scannable turnstile admission passes",
+      "url": "/my-bookings",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Turnstile Gate Scanner",
+      "short_name": "Scanner",
+      "description": "Volunteer QR admission scanner with offline validation",
+      "url": "/staff/scan",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "AI Ticket Booking",
+      "short_name": "AI Booking",
+      "description": "Smart dynamic slot reservation engine",
+      "url": "/planner",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
