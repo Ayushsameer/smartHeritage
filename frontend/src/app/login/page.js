@@ -32,9 +32,16 @@ function LoginForm() {
     try {
       const loggedUser = await login(email, password);
       // Smart Role-Based Redirect:
-      // If user came with a specific target path (e.g., /planner, /my-bookings), honor it.
-      // Otherwise, redirect Admin to /admin, Volunteer to /staff/scan, Tourist to /home
-      if (redirect && redirect !== "/" && redirect !== "/home") {
+      // Respect explicit redirect ONLY if permitted for the authenticated role;
+      // otherwise redirect ADMIN -> /admin, VOLUNTEER -> /staff/scan, USER -> /home
+      const isAllowedRedirect =
+        redirect &&
+        redirect !== "/" &&
+        redirect !== "/home" &&
+        (!redirect.startsWith("/admin") || loggedUser?.role === "ADMIN") &&
+        (!redirect.startsWith("/staff") || loggedUser?.role === "VOLUNTEER" || loggedUser?.role === "ADMIN");
+
+      if (isAllowedRedirect) {
         router.push(redirect);
       } else if (loggedUser?.role === "ADMIN") {
         router.push("/admin");

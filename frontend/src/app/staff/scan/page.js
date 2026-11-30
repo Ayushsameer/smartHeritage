@@ -684,7 +684,8 @@ export default function StaffScannerPage() {
                 </button>
               )}
 
-              {/* Quick Viva Test Case Buttons */}
+              {/* Quick Viva Test Case Buttons (Dev Only) */}
+              {process.env.NODE_ENV !== "production" && (
               <div className="pt-2 border-t border-stone-800 space-y-1.5">
                 <span className="text-[10px] text-stone-400 font-bold uppercase tracking-wider block">
                   Viva Demo Test Cases (Click to Test)
@@ -724,6 +725,7 @@ export default function StaffScannerPage() {
                   </button>
                 </div>
               </div>
+              )}
             </div>
 
             {/* Quick Walk-In & Exit Adjustment Bar */}

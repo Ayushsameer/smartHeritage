@@ -112,6 +112,21 @@ export function getCurrentUser() {
 }
 
 /**
+ * Validates session authentication and role membership for API route handlers.
+ * Returns { user } on success, or { status: 401|403, error: string } on failure.
+ */
+export function requireApiRole(allowedRoles = []) {
+  const currentUser = getCurrentUser();
+  if (!currentUser) {
+    return { status: 401, error: "Authentication required." };
+  }
+  if (Array.isArray(allowedRoles) && allowedRoles.length > 0 && !allowedRoles.includes(currentUser.role)) {
+    return { status: 403, error: "Forbidden: insufficient role permissions." };
+  }
+  return { user: currentUser };
+}
+
+/**
  * Determines whether demo account authentication is permitted in the current environment.
  *
  * Rules:

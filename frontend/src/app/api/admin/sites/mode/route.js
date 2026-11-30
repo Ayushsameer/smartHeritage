@@ -2,14 +2,14 @@
 // REST Endpoint: Sets a destination's real-time telemetry mode (SIMULATED | REAL | HYBRID)
 
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
+import { requireApiRole } from "@/lib/auth";
 import { updateDestinationMode } from "@/lib/destinationService";
 
 export async function PUT(request) {
   try {
-    const currentUser = getCurrentUser();
-    if (!currentUser || currentUser.role !== "ADMIN") {
-      return NextResponse.json({ error: "Admin access required." }, { status: 403 });
+    const authCheck = requireApiRole(["ADMIN"]);
+    if (authCheck.error) {
+      return NextResponse.json({ error: authCheck.error }, { status: authCheck.status });
     }
 
     const body = await request.json();

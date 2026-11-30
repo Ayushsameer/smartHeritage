@@ -8,7 +8,7 @@
 //    - Latest 5-10 scan attempts with booking reference, visitor name, timestamp, result, and message
 
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
+import { requireApiRole } from "@/lib/auth";
 import { getUserById } from "@/lib/userService";
 import { getDestinationById } from "@/lib/destinationService";
 import { countScanLogs, getAllBookings, getRecentScanLogs } from "@/lib/bookingService";
@@ -16,13 +16,11 @@ import { countEntryLogs } from "@/lib/crowdService";
 
 export async function GET(request) {
   try {
-    const currentUser = getCurrentUser();
-    if (!currentUser || (currentUser.role !== "VOLUNTEER" && currentUser.role !== "ADMIN")) {
-      return NextResponse.json(
-        { error: "Access denied. Volunteer or Admin authorization required." },
-        { status: 403 }
-      );
+    const authCheck = requireApiRole(["VOLUNTEER", "ADMIN"]);
+    if (authCheck.error) {
+      return NextResponse.json({ error: authCheck.error }, { status: authCheck.status });
     }
+    const currentUser = authCheck.user;
 
     const volunteer = await getUserById(currentUser.id);
     if (!volunteer) {

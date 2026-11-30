@@ -3,14 +3,14 @@
 // GET: Returns filterable ScanLog list by site, volunteer, and result status
 
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
+import { requireApiRole } from "@/lib/auth";
 import { getRecentScanLogs } from "@/lib/bookingService";
 
 export async function GET(request) {
   try {
-    const currentUser = getCurrentUser();
-    if (!currentUser || currentUser.role !== "ADMIN") {
-      return NextResponse.json({ error: "Admin access required." }, { status: 403 });
+    const authCheck = requireApiRole(["ADMIN"]);
+    if (authCheck.error) {
+      return NextResponse.json({ error: authCheck.error }, { status: authCheck.status });
     }
 
     const { searchParams } = new URL(request.url);

@@ -3,17 +3,24 @@
 // Records real-time walk-ins (no online ticket) and visitor exits
 
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
+import { requireApiRole } from "@/lib/auth";
+import { getUserById } from "@/lib/userService";
 import { evaluateOperatingState } from "@/lib/siteOperatingService";
 import { getDestinationById } from "@/lib/destinationService";
 import { createManyEntryLogs } from "@/lib/crowdService";
 
 export async function POST(request) {
   try {
-    const currentUser = getCurrentUser();
-    if (!currentUser || (currentUser.role !== "VOLUNTEER" && currentUser.role !== "ADMIN")) {
+    const authCheck = requireApiRole(["VOLUNTEER", "ADMIN"]);
+    if (authCheck.error) {
+      return NextResponse.json({ error: authCheck.error }, { status: authCheck.status });
+    }
+    const currentUser = authCheck.user;
+
+    const staffUser = await getUserById(currentUser.id);
+    if (!staffUser || staffUser.isActive === false) {
       return NextResponse.json(
-        { error: "Access denied. Volunteer or Admin authorization required." },
+        { error: "Staff account is inactive or disabled." },
         { status: 403 }
       );
     }
@@ -21,7 +28,25 @@ export async function POST(request) {
     const body = await request.json();
     const { siteId, type, count = 1, gate, testClock, allowOverride } = body;
 
-    const numericSiteId = parseInt(siteId || currentUser.assignedSiteId, 10);
+    // Enforce assigned-site isolation for VOLUNTEER accounts
+    let numericSiteId;
+    if (staffUser.role === "VOLUNTEER") {
+      if (!staffUser.assignedSiteId) {
+        return NextResponse.json(
+          { error: "Gate staff account has no assigned heritage site." },
+          { status: 403 }
+        );
+      }
+      if (siteId && Number(siteId) !== Number(staffUser.assignedSiteId)) {
+        return NextResponse.json(
+          { error: "Forbidden: gate staff can only log walk-ins for their assigned site." },
+          { status: 403 }
+        );
+      }
+      numericSiteId = Number(staffUser.assignedSiteId);
+    } else {
+      numericSiteId = parseInt(siteId || staffUser.assignedSiteId, 10);
+    }
     const upperType = type?.toUpperCase();
 
     if (!numericSiteId || !["ENTRY", "EXIT"].includes(upperType)) {

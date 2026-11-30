@@ -3,15 +3,15 @@
 // Computes city-level crowd pressures, over-congested vs under-utilized monuments, and distribution metrics
 
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
+import { requireApiRole } from "@/lib/auth";
 import { getSiteLiveStats } from "@/lib/liveSimulator";
 import { getAllDestinations } from "@/lib/destinationService";
 
 export async function GET() {
   try {
-    const currentUser = getCurrentUser();
-    if (!currentUser || currentUser.role !== "ADMIN") {
-      return NextResponse.json({ error: "Admin authorization required." }, { status: 403 });
+    const authCheck = requireApiRole(["ADMIN"]);
+    if (authCheck.error) {
+      return NextResponse.json({ error: authCheck.error }, { status: authCheck.status });
     }
 
     const sites = await getAllDestinations();

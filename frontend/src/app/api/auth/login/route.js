@@ -8,8 +8,6 @@ import {
   comparePassword,
   signToken,
   setAuthCookie,
-  isDemoAccount,
-  isDemoAuthAllowed,
 } from "@/lib/auth";
 
 export async function POST(request) {
@@ -25,22 +23,7 @@ export async function POST(request) {
       );
     }
 
-    // 2. Demo Authentication Safety Gate
-    if (isDemoAccount(email)) {
-      if (!isDemoAuthAllowed()) {
-        const isProd = process.env.NODE_ENV === "production";
-        return NextResponse.json(
-          {
-            error: isProd
-              ? "Demo accounts are strictly disabled in production environments."
-              : "Demo authentication is disabled. Set ALLOW_DEMO_AUTH=true in your environment to permit demo accounts in development.",
-          },
-          { status: 403 }
-        );
-      }
-    }
-
-    // 3. Fetch user via MongoDB User Service
+    // 2. Fetch user via MongoDB User Service (password verified via bcrypt below)
     const user = await findUserByEmail(email);
 
     if (!user) {

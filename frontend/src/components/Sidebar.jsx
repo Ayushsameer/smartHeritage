@@ -147,7 +147,7 @@ export function Sidebar() {
     },
   ];
 
-  // Volunteer Navigation Sections
+  // Volunteer Navigation Sections (Gate Operations only)
   const volunteerMenu = [
     {
       heading: "Gate Operations",
@@ -163,9 +163,8 @@ export function Sidebar() {
       ],
     },
     {
-      heading: "Explorer & Test",
+      heading: "Destination Info",
       items: [
-        { label: "My Bookings", href: "/my-bookings", icon: Ticket },
         { label: "All Destinations", href: "/sites", icon: Compass },
       ],
     },
@@ -235,7 +234,7 @@ export function Sidebar() {
         {collapsedMode ? (
           <div className="shrink-0 flex flex-col items-center justify-center gap-2 py-3 px-2 border-b border-[#EADBBF] dark:border-[#382C25]">
             <Link
-              href={isAdmin ? "/admin" : "/home"}
+              href={isAdmin ? "/admin" : isVolunteer ? "/staff/scan" : "/home"}
               className="flex items-center justify-center p-1 rounded-xl hover:bg-[#FAF3E6] dark:hover:bg-[#2C231E] transition"
               title="HeritageSmart Smart Tourism Platform"
             >
@@ -262,7 +261,7 @@ export function Sidebar() {
         ) : (
           <div className="shrink-0 flex items-center justify-between px-3.5 py-3 border-b border-[#EADBBF] dark:border-[#382C25]">
             <Link
-              href={isAdmin ? "/admin" : "/home"}
+              href={isAdmin ? "/admin" : isVolunteer ? "/staff/scan" : "/home"}
               className="flex items-center min-w-0 flex-1 py-0.5"
               title="HeritageSmart Smart Tourism Platform"
             >

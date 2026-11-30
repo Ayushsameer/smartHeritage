@@ -4,15 +4,15 @@
 // and turnstile no-show rates (booked vs checked-in).
 
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
+import { requireApiRole } from "@/lib/auth";
 import { getAllDestinations } from "@/lib/destinationService";
 import { getAllBookings, getAllSlots } from "@/lib/bookingService";
 
 export async function GET() {
   try {
-    const currentUser = getCurrentUser();
-    if (!currentUser || currentUser.role !== "ADMIN") {
-      return NextResponse.json({ error: "Admin authorization required." }, { status: 403 });
+    const authCheck = requireApiRole(["ADMIN"]);
+    if (authCheck.error) {
+      return NextResponse.json({ error: authCheck.error }, { status: authCheck.status });
     }
 
     const sites = await getAllDestinations();

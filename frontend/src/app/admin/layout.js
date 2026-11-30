@@ -46,7 +46,7 @@ export default function AdminLayout({ children }) {
         <div className="pt-2">
           <Link href="/login?redirect=/admin">
             <Button variant="primary" size="sm">
-              Sign In as Admin (admin@demo.com)
+              Sign In as Admin
             </Button>
           </Link>
         </div>

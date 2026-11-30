@@ -146,17 +146,23 @@ export default function MyBookingsPage() {
           Sign in to view your confirmed heritage admissions, scannable turnstile QR passes, and download printable passes.
         </p>
         <div className="pt-3 flex flex-col gap-2.5 max-w-xs mx-auto">
-          <Button
-            variant="primary"
-            onClick={handleQuickDemoLogin}
-            disabled={demoLoginLoading}
-            className="w-full justify-center shadow-md"
-          >
-            {demoLoginLoading ? "Signing in..." : "Continue as Demo Tourist (user@demo.com)"}
-          </Button>
+          {process.env.NODE_ENV !== "production" && (
+            <Button
+              variant="primary"
+              onClick={handleQuickDemoLogin}
+              disabled={demoLoginLoading}
+              className="w-full justify-center shadow-md"
+            >
+              {demoLoginLoading ? "Signing in..." : "Continue as Demo Tourist (user@demo.com)"}
+            </Button>
+          )}
           <Link href="/login?redirect=/my-bookings">
-            <Button variant="outline" size="sm" className="w-full justify-center">
-              Sign In with Another Account
+            <Button
+              variant={process.env.NODE_ENV !== "production" ? "outline" : "primary"}
+              size={process.env.NODE_ENV !== "production" ? "sm" : "md"}
+              className="w-full justify-center"
+            >
+              {process.env.NODE_ENV !== "production" ? "Sign In with Another Account" : "Sign In to View Bookings"}
             </Button>
           </Link>
         </div>

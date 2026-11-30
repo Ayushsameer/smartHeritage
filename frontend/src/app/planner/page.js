@@ -409,7 +409,8 @@ export default function ConversationalConciergePage() {
   // Places the QR confirmation card chronologically at the bottom of the chat!
   const handleConfirmReservation = async (summary) => {
     if (!user) {
-      await handleQuickDemoLogin();
+      window.location.href = "/login?redirect=/planner";
+      return;
     }
 
     setBookingInProgress(true);
